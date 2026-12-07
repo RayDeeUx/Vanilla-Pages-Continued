@@ -26,7 +26,7 @@ class $modify(PagePauseLayer, PauseLayer) {
         PageMenu* pageMenu = static_cast<PageMenu*>(menu);
         pageMenu->setPaged(countPerPage, PageOrientation::VERTICAL, maxHeight, 4);
         pageMenu->setFixed(30);
-        pageMenu->setButtonScale(0.5f);
+        pageMenu->setButtonScale(0.6f);
         menu->updateLayout();
     }
 
@@ -34,12 +34,12 @@ class $modify(PagePauseLayer, PauseLayer) {
         PauseLayer::customSetup();
 
         if (Mod::get()->getSettingValue<bool>("pause-layer-right-menu") && m_mainLayer) {
-            if (auto rightMenu = m_mainLayer->getChildByID("right-button-menu")) {
+            if (auto rightMenu = m_mainLayer->getChildByID("right-button-menu"); rightMenu && rightMenu->getChildrenCount() > 6) {
                 paginateMenu(rightMenu, 7, 230);
             }
         }
         if (Mod::get()->getSettingValue<bool>("pause-layer-left-menu")) {
-            if (auto leftMenu = m_mainLayer->getChildByID("left-button-menu")) {
+            if (auto leftMenu = m_mainLayer->getChildByID("left-button-menu"); leftMenu && leftMenu->getChildrenCount() > 7) {
                 paginateMenu(leftMenu, 8, 270);
             }
         }
