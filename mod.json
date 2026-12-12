@@ -13,7 +13,11 @@
     "description": "Adds Pages to vanilla menus. Original project by Alphalaneous.",
     "dependencies": {
         "geode.node-ids": ">=v1.24.0-beta.1",
-        "raydeeux.pages_api": ">=v1.4.17"
+        "raydeeux.pages_api": ">=v1.4.17",
+        "alphalaneous.tinker": {
+            "version": "v1.2.0",
+            "required": false
+        }
     },
     "incompatibilities": {
         "alphalaneous.vanilla_pages": ">=1.1.3"

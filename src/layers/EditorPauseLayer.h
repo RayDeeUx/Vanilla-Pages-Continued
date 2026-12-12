@@ -5,6 +5,8 @@
 #include <raydeeux.pages_api/PageMenu.h>
 #include "../Macros.h"
 
+#include <alphalaneous.tinker/UIScaling.hpp>
+
 using namespace geode::prelude;
 
 class $modify(PageEditorPauseLayer, EditorPauseLayer) {
@@ -19,6 +21,12 @@ class $modify(PageEditorPauseLayer, EditorPauseLayer) {
             if (auto settingsMenu = this->getChildByID("settings-menu")) {
                 settingsMenu->setLayout(ColumnLayout::create()->setAutoScale(true)); // this is to compensate for anyone else thinking they're a comedian by copying nwo5's past war crime of disabling autoscale on node other mods rely on
                 static_cast<PageMenu*>(settingsMenu)->setPaged(7, PageOrientation::VERTICAL, 250, -17.5);
+                tinker::ui_scaling::PauseUIScaleUpdated().listen([foo = geode::Ref(this)] (float scale) {
+                    CCNode* bar = foo->getChildByID("settings-menu-navigation-menu");
+                    CCNode* baz = foo->getChildByID("settings-menu");
+                    if (!bar || !baz) return;
+                    bar->setScale(baz->getScale());
+                });
             }
         }
 
