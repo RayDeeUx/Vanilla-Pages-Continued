@@ -1,5 +1,5 @@
 {
-    "geode": "6.0.0-beta.1",
+    "geode": "6.0.0",
     "gd": {
         "win": "2.2091",
         "mac": "2.2091",
@@ -8,14 +8,14 @@
     },
     "id": "raydeeux.vanilla_pages",
     "name": "Vanilla Pages",
-    "version": "v1.1.9",
+    "version": "v1.1.10",
     "developer": "RayDeeUx",
     "description": "Adds Pages to vanilla menus. Original project by Alphalaneous.",
     "dependencies": {
         "geode.node-ids": ">=v1.24.0-beta.1",
         "raydeeux.pages_api": ">=v1.4.17",
         "alphalaneous.tinker": {
-            "version": "v1.2.0",
+            "version": "v1.1.0",
             "required": false
         }
     },
